@@ -1,23 +1,12 @@
-import logo from './logo.svg';
-import './App.css';
+import JobList from "./components/JobList";
 
 function App() {
+  const uuid = "b3f95ba5-c183-48b5-ab53-40896c9b124d";
+  const candidateId = "74247679005";
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ padding: "40px" }}>
+      <JobList uuid={uuid} candidateId={candidateId} />
     </div>
   );
 }
