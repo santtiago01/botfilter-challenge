@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { getJobs, applyToJob } from "../services/api";
 import "../css/JobList.css";
 
-export default function JobList({ uuid, candidateId }) {
+export default function JobList({ uuid, candidateId, applicationId }) {
   const [jobs, setJobs] = useState([]);
   const [repoUrls, setRepoUrls] = useState({});
   const [loading, setLoading] = useState(false);
@@ -27,12 +27,6 @@ export default function JobList({ uuid, candidateId }) {
   };
 
   const handleSubmit = async (jobId) => {
-    console.log({
-      uuid,
-      jobId,
-      candidateId,
-      repoUrl: repoUrls[jobId],
-    });
     try {
       setError(null);
       setSuccess(null);
@@ -47,6 +41,7 @@ export default function JobList({ uuid, candidateId }) {
       const body = {
         uuid,
         jobId,
+        applicationId,
         candidateId,
         repoUrl: repoUrls[jobId],
       };
